@@ -57,11 +57,11 @@ public class LibraryTrackerUI extends javax.swing.JFrame {
         setUndecorated(true);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        MainFrame.setBackground(new java.awt.Color(16, 33, 67));
+        MainFrame.setBackground(new java.awt.Color(30, 30, 30));
         MainFrame.setMinimumSize(new java.awt.Dimension(1160, 760));
         MainFrame.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        FramePanel.setBackground(new java.awt.Color(2, 15, 45));
+        FramePanel.setBackground(new java.awt.Color(13, 13, 13));
         FramePanel.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 255), 2));
         FramePanel.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         FramePanel.addMouseMotionListener(new java.awt.event.MouseMotionAdapter() {
@@ -98,7 +98,7 @@ public class LibraryTrackerUI extends javax.swing.JFrame {
         RecordedBooksDetailsLabel.setText("Recorded Books Details");
         MainFrame.add(RecordedBooksDetailsLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(590, 110, -1, 30));
 
-        BookReturnPanel.setBackground(new java.awt.Color(16, 33, 67));
+        BookReturnPanel.setBackground(new java.awt.Color(30, 30, 30));
         BookReturnPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         BookTitleText.setFont(new java.awt.Font("Segoe UI Light", 0, 18)); // NOI18N
@@ -119,7 +119,7 @@ public class LibraryTrackerUI extends javax.swing.JFrame {
 
         MainFrame.add(BookReturnPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 80, 350, 170));
 
-        ActionPanel.setBackground(new java.awt.Color(16, 33, 67));
+        ActionPanel.setBackground(new java.awt.Color(30, 30, 30));
         ActionPanel.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 255)), "Action Perform", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.TOP, new java.awt.Font("Segoe UI Light", 0, 14), new java.awt.Color(255, 255, 255))); // NOI18N
         ActionPanel.setForeground(new java.awt.Color(255, 255, 255));
         ActionPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -180,7 +180,7 @@ public class LibraryTrackerUI extends javax.swing.JFrame {
 
         MainFrame.add(ActionPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 260, 350, 490));
 
-        FrameForDisplay.setBackground(new java.awt.Color(2, 15, 45));
+        FrameForDisplay.setBackground(new java.awt.Color(13, 13, 13));
         FrameForDisplay.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 255)));
         FrameForDisplay.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
