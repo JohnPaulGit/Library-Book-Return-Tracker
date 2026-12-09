@@ -14,12 +14,21 @@ public class LibraryTrackerUI extends javax.swing.JFrame {
     int yMouse;
 
     private LibraryBookReturnTracker bookStack = new LibraryBookReturnTracker();
+    private boolean isSortedView = false;
 
     /**
      * Creates new form LibraryTrackerUI
      */
     public LibraryTrackerUI() {
         initComponents();
+
+        // Lock display boxes so users can't accidentally type in them
+        DisplayArea.setEditable(false);
+        ReturnTextArea.setEditable(false);
+        RemoveTextArea.setEditable(false);
+
+        // Show the table header immediately on launch
+        DisplayArea.setText(bookStack.display());
     }
 
     /**
@@ -44,20 +53,23 @@ public class LibraryTrackerUI extends javax.swing.JFrame {
         ActionPanel = new javax.swing.JPanel();
         ReturnedButton = new javax.swing.JButton();
         RemoveTextArea = new javax.swing.JTextArea();
-        RemoveButton = new javax.swing.JButton();
+        SortButton = new javax.swing.JButton();
         ReturnTextArea = new javax.swing.JTextArea();
         SearchButton = new javax.swing.JButton();
         BookIDSearch = new javax.swing.JTextField();
         BookTitleText1 = new javax.swing.JLabel();
+        RemoveButton = new javax.swing.JButton();
         FrameForDisplay = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
         DisplayArea = new javax.swing.JTextArea();
+        LogOut = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setUndecorated(true);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         MainFrame.setBackground(new java.awt.Color(30, 30, 30));
+        MainFrame.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 255), 3));
         MainFrame.setMinimumSize(new java.awt.Dimension(1160, 760));
         MainFrame.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
@@ -117,7 +129,7 @@ public class LibraryTrackerUI extends javax.swing.JFrame {
         BookID.setFont(new java.awt.Font("Segoe UI Historic", 0, 18)); // NOI18N
         BookReturnPanel.add(BookID, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 130, 290, -1));
 
-        MainFrame.add(BookReturnPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 80, 350, 170));
+        MainFrame.add(BookReturnPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 70, 350, 170));
 
         ActionPanel.setBackground(new java.awt.Color(30, 30, 30));
         ActionPanel.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 255)), "Action Perform", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.TOP, new java.awt.Font("Segoe UI Light", 0, 14), new java.awt.Color(255, 255, 255))); // NOI18N
@@ -139,19 +151,19 @@ public class LibraryTrackerUI extends javax.swing.JFrame {
         RemoveTextArea.setColumns(20);
         RemoveTextArea.setFont(new java.awt.Font("SimSun-ExtB", 1, 12)); // NOI18N
         RemoveTextArea.setRows(5);
-        ActionPanel.add(RemoveTextArea, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 240, 330, 40));
+        ActionPanel.add(RemoveTextArea, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 190, 330, 40));
 
-        RemoveButton.setBackground(new java.awt.Color(255, 255, 255));
-        RemoveButton.setFont(new java.awt.Font("SimSun", 1, 14)); // NOI18N
-        RemoveButton.setForeground(new java.awt.Color(0, 0, 0));
-        RemoveButton.setText("Pop");
-        RemoveButton.setBorder(null);
-        RemoveButton.addActionListener(new java.awt.event.ActionListener() {
+        SortButton.setBackground(new java.awt.Color(255, 255, 255));
+        SortButton.setFont(new java.awt.Font("SimSun", 1, 14)); // NOI18N
+        SortButton.setForeground(new java.awt.Color(0, 0, 0));
+        SortButton.setText("Sort by ID");
+        SortButton.setBorder(null);
+        SortButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                RemoveButtonActionPerformed(evt);
+                SortButtonActionPerformed(evt);
             }
         });
-        ActionPanel.add(RemoveButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 200, 190, 30));
+        ActionPanel.add(SortButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 250, 190, 30));
 
         ReturnTextArea.setColumns(20);
         ReturnTextArea.setFont(new java.awt.Font("SimSun-ExtB", 1, 12)); // NOI18N
@@ -168,17 +180,29 @@ public class LibraryTrackerUI extends javax.swing.JFrame {
                 SearchButtonActionPerformed(evt);
             }
         });
-        ActionPanel.add(SearchButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 420, 190, 40));
+        ActionPanel.add(SearchButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 390, 190, 40));
 
         BookIDSearch.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        ActionPanel.add(BookIDSearch, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 370, 300, 40));
+        ActionPanel.add(BookIDSearch, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 340, 300, 40));
 
         BookTitleText1.setFont(new java.awt.Font("Tw Cen MT", 2, 24)); // NOI18N
         BookTitleText1.setForeground(new java.awt.Color(255, 255, 255));
         BookTitleText1.setText("Search_Book_ID");
-        ActionPanel.add(BookTitleText1, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 330, 180, 30));
+        ActionPanel.add(BookTitleText1, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 300, 180, 30));
 
-        MainFrame.add(ActionPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 260, 350, 490));
+        RemoveButton.setBackground(new java.awt.Color(255, 255, 255));
+        RemoveButton.setFont(new java.awt.Font("SimSun", 1, 14)); // NOI18N
+        RemoveButton.setForeground(new java.awt.Color(0, 0, 0));
+        RemoveButton.setText("Pop");
+        RemoveButton.setBorder(null);
+        RemoveButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                RemoveButtonActionPerformed(evt);
+            }
+        });
+        ActionPanel.add(RemoveButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 150, 190, 30));
+
+        MainFrame.add(ActionPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 240, 350, 450));
 
         FrameForDisplay.setBackground(new java.awt.Color(13, 13, 13));
         FrameForDisplay.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 255)));
@@ -193,6 +217,19 @@ public class LibraryTrackerUI extends javax.swing.JFrame {
         FrameForDisplay.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 60, 690, 580));
 
         MainFrame.add(FrameForDisplay, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 90, 730, 660));
+
+        LogOut.setBackground(new java.awt.Color(13, 13, 13));
+        LogOut.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        LogOut.setForeground(new java.awt.Color(255, 255, 255));
+        LogOut.setText("Log Out");
+        LogOut.setToolTipText("");
+        LogOut.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED, java.awt.Color.lightGray, java.awt.Color.lightGray, java.awt.Color.lightGray, java.awt.Color.lightGray));
+        LogOut.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                LogOutActionPerformed(evt);
+            }
+        });
+        MainFrame.add(LogOut, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 710, 140, 30));
 
         getContentPane().add(MainFrame, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1150, 760));
 
@@ -248,28 +285,30 @@ public class LibraryTrackerUI extends javax.swing.JFrame {
             // Grab inputs
             int id = Integer.parseInt(BookID.getText());
             String title = BookTitle.getText();
-            
-                 // Check if ID is positive and title is not empty
+
+            // Check if ID is positive and title is not empty
             if (id <= 0 || title.isEmpty()) {
-                  javax.swing.JOptionPane.showMessageDialog(this,
-                       "Please enter a valid ID and Title!");
-            return;
-        }
-            //Error message kung naa na ang id og title sa stack    
-            String currentScreenText = DisplayArea.getText();  
-            
-            if (currentScreenText.contains("[ID: " + id + "]") 
-                || currentScreenText.contains(title)){
-                     javax.swing.JOptionPane.showMessageDialog(this, 
-                          "Error: This Book is already in the stack!");
-              return; // Stop here
-        }
-                   
+                javax.swing.JOptionPane.showMessageDialog(this,
+                        "Please enter a valid ID and Title!");
+                return;
+            }
+            // Error message kung naa na ang id og title sa stack    
+            String currentScreenText = DisplayArea.getText();
+
+            if (currentScreenText.contains("[ID: " + id + "]")
+                    || currentScreenText.contains(title)) {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                        "Error: This Book is already in the stack!");
+                return; // Stop here
+            }
+
             // Push to stack
             bookStack.push(id, title);
-            
-            // Update display and clear fields
+
+            // Update display, reset sort toggle, and clear fields
             DisplayArea.setText(bookStack.display());
+            isSortedView = false;
+            SortButton.setText("Sort by ID");
             ReturnTextArea.setText("RECENT RETURN: [ID: " + id + "] " + title);
             BookID.setText("");
             BookTitle.setText("");
@@ -278,8 +317,31 @@ public class LibraryTrackerUI extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_ReturnedButtonActionPerformed
 
-    private void RemoveButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RemoveButtonActionPerformed
+    private void SortButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SortButtonActionPerformed
+        if (bookStack.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this, "The return cart is empty. Nothing to sort.");
+            return;
+        }
 
+        if (!isSortedView) {
+            DisplayArea.setText(bookStack.displaySortedByID());
+            SortButton.setText("Stack Order");
+            isSortedView = true;
+        } else {
+            DisplayArea.setText(bookStack.display());
+            SortButton.setText("Sort by ID");
+            isSortedView = false;
+        }
+
+
+    }//GEN-LAST:event_SortButtonActionPerformed
+
+    private void LogOutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LogOutActionPerformed
+        this.setVisible(false);
+        new LoginPage().setVisible(true);
+    }//GEN-LAST:event_LogOutActionPerformed
+
+    private void RemoveButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RemoveButtonActionPerformed
         try {
             String processedBook = bookStack.pop();
             if (processedBook != null) {
@@ -293,7 +355,8 @@ public class LibraryTrackerUI extends javax.swing.JFrame {
             ReturnTextArea.setText("Recent Return: None");
             RemoveTextArea.setText("Nothing was Processed");
         }
-
+        isSortedView = false;
+        SortButton.setText("Sort by ID");
     }//GEN-LAST:event_RemoveButtonActionPerformed
 
     /**
@@ -326,6 +389,7 @@ public class LibraryTrackerUI extends javax.swing.JFrame {
     private javax.swing.JPanel FrameForDisplay;
     private javax.swing.JPanel FramePanel;
     private javax.swing.JLabel LibraryHeader;
+    private javax.swing.JButton LogOut;
     private javax.swing.JPanel MainFrame;
     private javax.swing.JLabel RecordedBooksDetailsLabel;
     private javax.swing.JButton RemoveButton;
@@ -333,6 +397,7 @@ public class LibraryTrackerUI extends javax.swing.JFrame {
     private javax.swing.JTextArea ReturnTextArea;
     private javax.swing.JButton ReturnedButton;
     private javax.swing.JButton SearchButton;
+    private javax.swing.JButton SortButton;
     private javax.swing.JScrollPane jScrollPane1;
     // End of variables declaration//GEN-END:variables
 }

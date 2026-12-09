@@ -43,10 +43,9 @@ public class LibraryBookReturnTracker {
     public String pop() {
         if (isEmpty()) {
             System.out.println("Stack Underflow! Stack is empty.");
+            return null;
         }
-        // Importante! diri ang call para sa display!!
         String processedBook = "\t\tID: " + top.id + " - Title: " + top.title;
-        // Move top to the next node
         top = top.next;
         return processedBook;
     }
@@ -57,7 +56,7 @@ public class LibraryBookReturnTracker {
     }
 
     // Display the return stack
-    public String display() {     
+    public String display() {
         Node current = top;
         String result = "\t--- BOOK ID ---     ||    --- BOOK TITLE ---\n\n";
         while (current != null) {
@@ -66,26 +65,71 @@ public class LibraryBookReturnTracker {
         }
         return result;
     }
+    // Insertion Sort: Displays books sorted by Book ID (Ascending) without breaking Stack LIFO order
+
+    public String displaySortedByID() {
+        if (isEmpty()) {
+            return "\t--- BOOK ID ---     ||    --- BOOK TITLE ---\n\n"
+                    + "\t\t(The return stack is currently empty)";
+        }
+
+        // 1. Count nodes currently in the stack
+        int count = 0;
+        Node current = top;
+        while (current != null) {
+            count++;
+            current = current.next;
+        }
+
+        // 2. Copy node references into a temporary array
+        Node[] arr = new Node[count];
+        current = top;
+        for (int i = 0; i < count; i++) {
+            arr[i] = current;
+            current = current.next;
+        }
+
+        // 3. Insertion Sort by Book ID (Ascending)
+        for (int i = 1; i < arr.length; i++) {
+            Node key = arr[i];
+            int j = i - 1;
+
+            while (j >= 0 && arr[j].id > key.id) {
+                arr[j + 1] = arr[j];
+                j--;
+            }
+            arr[j + 1] = key;
+        }
+
+        // 4. Format the sorted output for DisplayArea
+        String result = "   --- BOOK ID (SORTED) --- || --- BOOK TITLE ---\n\n";
+        for (int i = 0; i < arr.length; i++) {
+            result += "\t\t[ID: " + arr[i].id + "]        " + arr[i].title + "\n";
+        }
+        return result;
+    }
+
     // Linear Search: Search para sa book gamit ID
     public String searchBook(int searchID) {
 
-         Node current = top;
+        Node current = top;
 
-    // Check each book in the stack
-          while (current != null) {
+        // Check each book in the stack
+        while (current != null) {
 
-        if (current.id == searchID) {
-            return "\t\tBOOK FOUND!\n"
-                    + "\t\tBook ID: " + current.id + "\n"
-                    + "\t\tBook Title: " + current.title;
+            if (current.id == searchID) {
+                return "\t\tBOOK FOUND!\n"
+                        + "\t\tBook ID: " + current.id + "\n"
+                        + "\t\tBook Title: " + current.title;
+            }
+
+            // Move to the next node
+            current = current.next;
         }
 
-        // Move to the next node
-        current = current.next;
+        return "\t\tBOOK NOT FOUND!";
     }
 
-    return "\t\tBOOK NOT FOUND!";
-}
     public static void main(String[] args) {
         // TODO code application logic here
     }
